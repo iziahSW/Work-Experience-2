@@ -17,15 +17,12 @@ export default function Dialog({ title, onClose, children, footer }) {
   }, [onClose]);
 
   useEffect(() => {
-    console.log("Dialog mounted!");
     const returnFocus = document.activeElement;
     const first =
       panelRef.current &&
       panelRef.current.querySelector("input, select, button");
     if (first) first.focus();
     return () => {
-      console.log("Dialog unmounted");
-      console.log("Returning focus to:", returnFocus);
       returnFocus.focus();
     };
   }, []);
@@ -33,7 +30,10 @@ export default function Dialog({ title, onClose, children, footer }) {
   return (
     <div
       className="dialog-backdrop"
-      onMouseDown={(e) => e.target === e.currentTarget && onClose()}
+      onMouseDown={(e) => {
+        e.preventDefault();
+        e.target === e.currentTarget && onClose();
+      }}
     >
       <div
         className="dialog"
