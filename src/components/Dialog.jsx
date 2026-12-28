@@ -31,8 +31,10 @@ export default function Dialog({ title, onClose, children, footer }) {
     <div
       className="dialog-backdrop"
       onMouseDown={(e) => {
-        e.preventDefault();
-        e.target === e.currentTarget && onClose();
+        if (e.target === e.currentTarget) {
+          onClose();
+          e.preventDefault();
+        }
       }}
     >
       <div
